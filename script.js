@@ -1,5 +1,5 @@
 // ========================================
-// TOXI Finanzas Showcase — Script
+// TOXI Finance Showcase — Script
 // ========================================
 
 // --- Navbar scroll effect ---
@@ -94,27 +94,32 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   });
 });
 
-// --- Screenshot image loading ---
-// If real screenshots are added to assets/screenshots/, this will load them
-const screenshotMap = {
-  'ss-dashboard': 'assets/screenshots/dashboard.png',
-  'ss-project': 'assets/screenshots/project-detail.png',
-  'ss-debts': 'assets/screenshots/debt-netting.png',
-  'ss-participant': 'assets/screenshots/participant-profile.png'
-};
+// --- Lightbox for screenshots ---
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxCaption = document.getElementById('lightboxCaption');
+const lightboxClose = document.getElementById('lightboxClose');
 
-Object.entries(screenshotMap).forEach(([id, src]) => {
-  const placeholder = document.getElementById(id);
-  if (!placeholder) return;
+document.querySelectorAll('.screenshot-link').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    lightboxImg.src = link.href;
+    lightboxImg.alt = link.dataset.caption || '';
+    lightboxCaption.textContent = link.dataset.caption || '';
+    lightbox.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  });
+});
 
-  const img = new Image();
-  img.src = src;
-  img.alt = placeholder.querySelector('span')?.textContent || '';
+function closeLightbox() {
+  lightbox.classList.remove('active');
+  document.body.style.overflow = '';
+}
 
-  img.onload = () => {
-    placeholder.innerHTML = '';
-    placeholder.appendChild(img);
-    placeholder.style.background = 'none';
-  };
-  // If image doesn't exist, placeholder stays — that's fine
+lightboxClose.addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', (e) => {
+  if (e.target === lightbox) closeLightbox();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
 });

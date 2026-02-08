@@ -1,6 +1,6 @@
-# TOXI Finanzas — Codigo Fuente
+# TOXI Finance — Source Code
 
-Esta carpeta contiene el codigo fuente completo de TOXI Finanzas. Incluye solo lo necesario para ejecutar la aplicacion localmente.
+Esta carpeta contiene el codigo fuente completo de TOXI Finance. Incluye solo lo necesario para ejecutar la aplicacion localmente.
 
 ## Requisitos
 
