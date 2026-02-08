@@ -1,10 +1,10 @@
-# TOXI Finanzas — Showcase Website
+# TOXI Finance — Showcase Website
 
-A professional showcase page for TOXI Finanzas, a finance management tool built for freelance teams. This repo includes the full source code under `source/` with its own install guide.
+A professional showcase page for TOXI Finance, a finance management tool built for freelance teams. This repo includes the full source code under `source/` with its own install guide.
 
 ## Live Site
 
-👉 **[View the live site](https://mneuronico.github.io/toxi-finanzas-showcase/)**
+👉 **[View the live site](https://mneuronico.github.io/toxi-finance/)**
 
 *(Update the URL above with your actual GitHub Pages URL after deploying.)*
 
