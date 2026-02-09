@@ -4,26 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TOXI Finance — Finance Management for Freelance Teams</title>
-  <meta name="description" content="A lightweight, encrypted, zero-dependency finance management tool built for freelance teams. Track projects, distribute earnings, manage debts, and sync to the cloud — all from a single executable.">
+  <meta name="description" content="Track projects, distribute earnings with smart algorithms, manage multi-currency debts, and keep everything encrypted — built for freelance teams.">
   <meta name="theme-color" content="#0f172a">
-
-  <!-- Open Graph -->
   <meta property="og:title" content="TOXI Finance — Finance Management for Freelance Teams">
-  <meta property="og:description" content="A lightweight, encrypted, zero-dependency finance management tool built for freelance teams.">
+  <meta property="og:description" content="Track projects, distribute earnings, settle debts — all encrypted and synced.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/og-image.png">
-
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
   <link rel="icon" href="assets/icons/icon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- ==================== NAVBAR ==================== -->
+  <!-- ===== NAVBAR ===== -->
   <nav class="navbar" id="navbar">
     <div class="container nav-container">
       <a href="#" class="nav-logo">
@@ -34,442 +29,511 @@
         <span></span><span></span><span></span>
       </button>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#features">Features</a></li>
-        <li><a href="#install">Install</a></li>
-        <li><a href="#how-it-works">How It Works</a></li>
-        <li><a href="#architecture">Architecture</a></li>
-        <li><a href="#showcase">Showcase</a></li>
-        <li><a href="https://github.com/mneuronico/toxi-finance/tree/master/source" class="btn btn-sm btn-outline" target="_blank" rel="noopener">Source & Install ↗</a></li>
+        <li><a href="#distribution">How It Works</a></li>
+        <li><a href="#netting">Debt Netting</a></li>
+        <li><a href="#lifecycle">Lifecycle</a></li>
+        <li><a href="#showcase">Screenshots</a></li>
+        <li><a href="https://github.com/mneuronico/toxi-finance/tree/master/source" class="btn btn-sm btn-outline" target="_blank" rel="noopener">Source &amp; Install ↗</a></li>
       </ul>
     </div>
   </nav>
 
-  <!-- ==================== HERO ==================== -->
-  <header class="hero">
+  <!-- ===== HERO ===== -->
+  <header class="hero" id="hero">
     <div class="hero-bg-grid"></div>
-    <div class="container hero-container">
-      <div class="hero-badge">Source Included · Python · Zero Dependencies</div>
-      <h1 class="hero-title">
-        Finance management<br>
-        <span class="gradient-text">built for freelance teams.</span>
-      </h1>
-      <p class="hero-subtitle">
-        Track projects, distribute earnings with smart algorithms, manage multi-currency debts, 
-        and keep everything encrypted — all from a single Python file that runs as a standalone app.
-      </p>
-      <div class="hero-actions">
-        <a href="https://github.com/mneuronico/toxi-finance/tree/master/source" class="btn btn-primary btn-lg" target="_blank" rel="noopener">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-          Install & Run
-        </a>
-        <a href="#features" class="btn btn-ghost btn-lg">Explore Features ↓</a>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">Open Source · Encrypted · Desktop App</div>
+        <h1 class="hero-title">
+          Finance management<br>
+          <span class="gradient-text">for freelance teams.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Track projects, split earnings with a smart algorithm, settle circular debts automatically — all encrypted and synced to the cloud.
+        </p>
+        <div class="hero-actions">
+          <a href="https://github.com/mneuronico/toxi-finance/tree/master/source" class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            Get Started
+          </a>
+          <a href="#distribution" class="btn btn-ghost btn-lg">See How It Works ↓</a>
+        </div>
       </div>
-      <div class="hero-stats">
-        <div class="stat">
-          <span class="stat-number">6,800+</span>
-          <span class="stat-label">Lines of Python</span>
-        </div>
-        <div class="stat">
-          <span class="stat-number">0</span>
-          <span class="stat-label">Web Framework Dependencies</span>
-        </div>
-        <div class="stat">
-          <span class="stat-number">AES-256</span>
-          <span class="stat-label">Database Encryption</span>
-        </div>
-        <div class="stat">
-          <span class="stat-number">15+</span>
-          <span class="stat-label">Core Features</span>
+      <div class="hero-visual">
+        <div class="app-mockup">
+          <div class="mockup-bar">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="mockup-title">TOXI Finance — Dashboard</span>
+          </div>
+          <div class="mockup-body">
+            <div class="mockup-project">
+              <div class="mockup-project-header">
+                <span class="mockup-project-name">Website Redesign</span>
+                <span class="status-pill pill-collecting">Collecting</span>
+              </div>
+              <div class="mockup-budget">
+                <div class="budget-bar"><div class="budget-fill" data-width="70"></div></div>
+                <span class="budget-text">$<span class="counter" data-target="8400">0</span> / $12,000</span>
+              </div>
+            </div>
+            <div class="mockup-project">
+              <div class="mockup-project-header">
+                <span class="mockup-project-name">Mobile App</span>
+                <span class="status-pill pill-settling">Settling</span>
+              </div>
+              <div class="mockup-budget">
+                <div class="budget-bar"><div class="budget-fill" data-width="100"></div></div>
+                <span class="budget-text">$<span class="counter" data-target="6000">0</span> / $6,000</span>
+              </div>
+            </div>
+            <div class="mockup-project">
+              <div class="mockup-project-header">
+                <span class="mockup-project-name">Brand Identity</span>
+                <span class="status-pill pill-finished">Finished</span>
+              </div>
+              <div class="mockup-budget">
+                <div class="budget-bar"><div class="budget-fill" data-width="100"></div></div>
+                <span class="budget-text">$<span class="counter" data-target="3500">0</span> / $3,500</span>
+              </div>
+            </div>
+            <div class="mockup-team">
+              <div class="mockup-avatar av-1">M</div>
+              <div class="mockup-avatar av-2">C</div>
+              <div class="mockup-avatar av-3">A</div>
+              <div class="mockup-avatar av-4">D</div>
+              <span class="mockup-team-label">4 participants</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- ==================== INSTALL ==================== -->
-  <section class="section install-section" id="install">
+  <!-- ===== PAYMENT DISTRIBUTION DEMO ===== -->
+  <section class="section" id="distribution">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Source Included</span>
-        <h2 class="section-title">Install locally in minutes</h2>
-        <p class="section-subtitle">This showcase repo includes the full source code. Run it locally with Python and a couple of dependencies.</p>
+        <span class="section-tag">Core Feature</span>
+        <h2 class="section-title">See how payments get distributed</h2>
+        <p class="section-subtitle">When a client payment arrives, TOXI splits it across your team using a priority-based algorithm. No spreadsheets, no arguments — just fair, transparent distribution.</p>
       </div>
 
-      <div class="install-card">
-        <div class="install-steps">
-          <div class="install-step">
-            <span class="step-number">1</span>
-            <span>Open a terminal in the <code>source/</code> folder</span>
-          </div>
-          <div class="install-step">
-            <span class="step-number">2</span>
-            <span>Install dependencies: <code>pip install pysqlcipher3 python-dotenv</code></span>
-          </div>
-          <div class="install-step">
-            <span class="step-number">3</span>
-            <span>Create a <code>.env</code> with <code>APP_AUTH_PASSWORD</code> and <code>APP_GUEST_PASSWORD</code></span>
-          </div>
-          <div class="install-step">
-            <span class="step-number">4</span>
-            <span>Run: <code>python app.py</code> → open <code>http://127.0.0.1:8000</code></span>
-          </div>
+      <div class="distro-demo" id="distroDemo">
+        <div class="distro-controls">
+          <button class="btn btn-primary btn-sm" id="distroPlay">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Play All
+          </button>
+          <button class="btn btn-outline btn-sm" id="distroStep">Step →</button>
+          <button class="btn btn-ghost btn-sm" id="distroReset">Reset</button>
         </div>
 
-        <div class="install-actions">
-          <a class="btn btn-primary" href="https://github.com/mneuronico/toxi-finance/tree/master/source" target="_blank" rel="noopener">View Source & Install Guide ↗</a>
+        <div class="distro-pool">
+          <div class="pool-header">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <span>Payment received</span>
+          </div>
+          <div class="pool-amount" id="poolAmount">$10,000</div>
+          <div class="pool-bar"><div class="pool-fill" id="poolFill"></div></div>
+          <div class="pool-remaining">Remaining pool: <strong id="poolRemaining">$10,000</strong></div>
+        </div>
+
+        <div class="distro-tiers" id="distroTiers">
+          <!-- Tier 0: Expenses -->
+          <div class="distro-tier" data-tier="0">
+            <div class="tier-header">
+              <span class="tier-priority">1</span>
+              <div class="tier-info">
+                <span class="tier-name">Expenses</span>
+                <span class="tier-desc">Reimburse team members who fronted costs</span>
+              </div>
+              <span class="tier-total" data-total="800"></span>
+            </div>
+            <div class="tier-members">
+              <div class="tier-member" data-amount="800">
+                <div class="member-info">
+                  <span class="member-avatar" style="--av-color: #f59e0b">M</span>
+                  <span class="member-name">María</span>
+                  <span class="member-role">Equipment rental</span>
+                </div>
+                <div class="member-bar-track"><div class="member-bar-fill"></div></div>
+                <span class="member-amount"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tier 1: Fixed -->
+          <div class="distro-tier" data-tier="1">
+            <div class="tier-header">
+              <span class="tier-priority">2</span>
+              <div class="tier-info">
+                <span class="tier-name">Fixed Amounts</span>
+                <span class="tier-desc">Guaranteed flat compensation</span>
+              </div>
+              <span class="tier-total" data-total="2000"></span>
+            </div>
+            <div class="tier-members">
+              <div class="tier-member" data-amount="2000">
+                <div class="member-info">
+                  <span class="member-avatar" style="--av-color: #6366f1">C</span>
+                  <span class="member-name">Carlos</span>
+                  <span class="member-role">Project lead — fixed fee</span>
+                </div>
+                <div class="member-bar-track"><div class="member-bar-fill"></div></div>
+                <span class="member-amount"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tier 2: Percentage -->
+          <div class="distro-tier" data-tier="2">
+            <div class="tier-header">
+              <span class="tier-priority">3</span>
+              <div class="tier-info">
+                <span class="tier-name">Percentage-Based</span>
+                <span class="tier-desc">30% of total project budget</span>
+              </div>
+              <span class="tier-total" data-total="3000"></span>
+            </div>
+            <div class="tier-members">
+              <div class="tier-member" data-amount="3000">
+                <div class="member-info">
+                  <span class="member-avatar" style="--av-color: #ec4899">A</span>
+                  <span class="member-name">Ana</span>
+                  <span class="member-role">Designer — 30% of budget</span>
+                </div>
+                <div class="member-bar-track"><div class="member-bar-fill"></div></div>
+                <span class="member-amount"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tier 3: Equitable -->
+          <div class="distro-tier" data-tier="3">
+            <div class="tier-header">
+              <span class="tier-priority">4</span>
+              <div class="tier-info">
+                <span class="tier-name">Equitable Split</span>
+                <span class="tier-desc">Remaining pool divided equally</span>
+              </div>
+              <span class="tier-total" data-total="4200"></span>
+            </div>
+            <div class="tier-members">
+              <div class="tier-member" data-amount="2100">
+                <div class="member-info">
+                  <span class="member-avatar" style="--av-color: #10b981">D</span>
+                  <span class="member-name">Diego</span>
+                  <span class="member-role">Developer — equal share</span>
+                </div>
+                <div class="member-bar-track"><div class="member-bar-fill"></div></div>
+                <span class="member-amount"></span>
+              </div>
+              <div class="tier-member" data-amount="2100">
+                <div class="member-info">
+                  <span class="member-avatar" style="--av-color: #f59e0b">M</span>
+                  <span class="member-name">María</span>
+                  <span class="member-role">Developer — equal share</span>
+                </div>
+                <div class="member-bar-track"><div class="member-bar-fill"></div></div>
+                <span class="member-amount"></span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== FEATURES ==================== -->
-  <section class="section features-section" id="features">
+  <!-- ===== DEBT NETTING DEMO ===== -->
+  <section class="section section-alt" id="netting">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Capabilities</span>
-        <h2 class="section-title">Everything a freelance team needs</h2>
-        <p class="section-subtitle">From project creation to final settlement — TOXI Finance handles the complete financial lifecycle of collaborative projects.</p>
+        <span class="section-tag">Smart Netting</span>
+        <h2 class="section-title">Debts that cancel themselves</h2>
+        <p class="section-subtitle">When team members owe each other in circles, a graph algorithm detects the cycle and cancels debts automatically — even across currencies.</p>
       </div>
 
-      <div class="features-grid">
-
-        <!-- Feature 1 -->
-        <div class="feature-card feature-card--highlight">
-          <div class="feature-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      <div class="netting-demo" id="nettingDemo">
+        <div class="netting-top">
+          <div class="netting-controls">
+            <button class="btn btn-primary btn-sm" id="nettingNext">Next Step →</button>
+            <button class="btn btn-ghost btn-sm" id="nettingReset">Reset</button>
           </div>
-          <h3>Smart Payment Distribution</h3>
-          <p>A priority-based algorithm distributes incoming payments across team members: expenses first, then fixed amounts, absolute percentages, variable shares, and equitable splits — in strict order.</p>
-          <div class="feature-tag">Core Engine</div>
+          <div class="netting-status" id="nettingStatus">Click <strong>Next Step</strong> to see how debt netting works</div>
         </div>
 
-        <!-- Feature 2 -->
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          </div>
-          <h3>Multi-Currency Support</h3>
-          <p>Each project operates in its own currency (USD or ARS). The dashboard aggregates across currencies, and a live exchange rate API enables fair cross-currency comparisons.</p>
+        <div class="netting-canvas">
+          <svg class="debt-graph" viewBox="0 0 600 420" id="debtGraph">
+            <defs>
+              <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#64748b"/></marker>
+              <marker id="arrow-cycle" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2dd4bf"/></marker>
+              <marker id="arrow-dead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#ef4444"/></marker>
+              <marker id="arrow-reduced" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#f59e0b"/></marker>
+            </defs>
+
+            <!-- Edges -->
+            <g id="edgesGroup">
+              <line class="debt-edge" id="edge-0" x1="325" y1="110" x2="455" y2="290"/>
+              <line class="debt-edge" id="edge-1" x1="445" y1="335" x2="155" y2="335"/>
+              <line class="debt-edge" id="edge-2" x1="145" y1="295" x2="275" y2="110"/>
+            </g>
+
+            <!-- Edge labels -->
+            <g id="labelsGroup">
+              <g class="debt-label-group" id="labelGroup-0" transform="translate(415, 185)">
+                <rect x="-30" y="-15" width="60" height="30" rx="8" class="label-bg"/>
+                <text class="debt-label-text" id="label-0" text-anchor="middle" dy="5">$500</text>
+              </g>
+              <g class="debt-label-group" id="labelGroup-1" transform="translate(300, 370)">
+                <rect x="-30" y="-15" width="60" height="30" rx="8" class="label-bg"/>
+                <text class="debt-label-text" id="label-1" text-anchor="middle" dy="5">$300</text>
+              </g>
+              <g class="debt-label-group" id="labelGroup-2" transform="translate(185, 185)">
+                <rect x="-30" y="-15" width="60" height="30" rx="8" class="label-bg"/>
+                <text class="debt-label-text" id="label-2" text-anchor="middle" dy="5">$200</text>
+              </g>
+            </g>
+
+            <!-- Nodes -->
+            <g id="nodesGroup">
+              <g class="debt-node-group" id="node-mia" transform="translate(300, 75)">
+                <circle r="40" class="debt-node"/>
+                <text class="node-label" text-anchor="middle" dy="6">Mía</text>
+              </g>
+              <g class="debt-node-group" id="node-leo" transform="translate(480, 320)">
+                <circle r="40" class="debt-node"/>
+                <text class="node-label" text-anchor="middle" dy="6">Leo</text>
+              </g>
+              <g class="debt-node-group" id="node-ana" transform="translate(120, 320)">
+                <circle r="40" class="debt-node"/>
+                <text class="node-label" text-anchor="middle" dy="6">Ana</text>
+              </g>
+            </g>
+          </svg>
         </div>
 
-        <!-- Feature 3 -->
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <h3>AES-256 Encrypted Database</h3>
-          <p>All financial data is encrypted at rest using SQLCipher. The database password doubles as the admin authentication key — no plain-text financial records on disk, ever.</p>
+        <div class="netting-legend">
+          <div class="legend-item"><span class="legend-dot" style="background:#64748b"></span> Active debt</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#2dd4bf"></span> Cycle detected</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#ef4444"></span> Cancelled</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#f59e0b"></span> Reduced</div>
         </div>
-
-        <!-- Feature 4 -->
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-          <h3>Flexible Compensation Models</h3>
-          <p>Assign team members fixed amounts, absolute percentages, variable percentages, or equitable shares — even within the same project. Budget validation prevents over-allocation.</p>
-        </div>
-
-        <!-- Feature 5 -->
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          </div>
-          <h3>Debt Cycle Netting</h3>
-          <p>A DFS-based graph algorithm detects circular debts (A→B→C→A) and cancels them in one click — same-currency and cross-currency. Minimizes real bank transfers.</p>
-        </div>
-
-        <!-- Feature 6 -->
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-          </div>
-          <h3>Project Lifecycle Management</h3>
-          <p>Projects transition through four states: collecting → ready → settling → finished. Each phase has specific rules about what actions are permitted, ensuring accounting integrity.</p>
-        </div>
-
-        <!-- Feature 7 -->
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-          </div>
-          <h3>Monotributo Tax Integration</h3>
-          <p>Argentina's simplified tax regime is deeply integrated. When a team member invoices a payment, the app auto-calculates proportional tax costs and registers them as project expenses.</p>
-        </div>
-
-        <!-- Feature 8 -->
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-          </div>
-          <h3>Git Cloud Sync</h3>
-          <p>One-click backup of the encrypted database to a Git remote. Detect pending changes, sync on logout, or restore the database from the last pushed version — all from the UI.</p>
-        </div>
-
-        <!-- Feature 9 -->
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          </div>
-          <h3>Email Notifications</h3>
-          <p>Optional SMTP-based email alerts when debts are settled. Both parties get notified with project details, amounts, and bank aliases — opt-in per settlement action.</p>
-        </div>
-
-        <!-- Feature 10 -->
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          </div>
-          <h3>Standalone Desktop App</h3>
-          <p>Distributable as a single <code>.exe</code> via PyInstaller. No Python installation needed — double-click to launch, and the app opens in your default browser automatically.</p>
-        </div>
-
-        <!-- Feature 11 -->
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-          </div>
-          <h3>Dual Access Roles</h3>
-          <p>Admin gets full control; Guest gets read-only access with gracefully disabled buttons and tooltips. Perfect for sharing financial visibility without risking edits.</p>
-        </div>
-
-        <!-- Feature 12 -->
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-          </div>
-          <h3>Per-Payment Cash Tracking</h3>
-          <p>Each payment tracks assigned vs. available balance. Settlements can't exceed actual received cash — preventing phantom money and mirroring double-entry accounting principles.</p>
-        </div>
-
       </div>
     </div>
   </section>
 
-  <!-- ==================== HOW IT WORKS ==================== -->
-  <section class="section how-section" id="how-it-works">
+  <!-- ===== PROJECT LIFECYCLE ===== -->
+  <section class="section" id="lifecycle">
     <div class="container">
       <div class="section-header">
         <span class="section-tag">Workflow</span>
-        <h2 class="section-title">From project kick-off to final settlement</h2>
-        <p class="section-subtitle">TOXI Finance mirrors the natural lifecycle of freelance project finances.</p>
+        <h2 class="section-title">From kickoff to close</h2>
+        <p class="section-subtitle">Every project follows a clear lifecycle. Each phase has specific rules, ensuring accounting integrity at every step.</p>
       </div>
 
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-number">1</div>
-          <div class="timeline-content">
-            <h3>Create a project</h3>
-            <p>Define the project name, total budget, and currency. Group related projects together for aggregate views.</p>
+      <div class="lifecycle-demo" id="lifecycleDemo">
+        <div class="lifecycle-track">
+          <div class="lifecycle-stage active" data-stage="0">
+            <div class="stage-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <div class="stage-label">Collecting</div>
+          </div>
+          <div class="lifecycle-connector"><div class="connector-fill"></div></div>
+          <div class="lifecycle-stage" data-stage="1">
+            <div class="stage-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div class="stage-label">Ready</div>
+          </div>
+          <div class="lifecycle-connector"><div class="connector-fill"></div></div>
+          <div class="lifecycle-stage" data-stage="2">
+            <div class="stage-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            </div>
+            <div class="stage-label">Settling</div>
+          </div>
+          <div class="lifecycle-connector"><div class="connector-fill"></div></div>
+          <div class="lifecycle-stage" data-stage="3">
+            <div class="stage-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+            </div>
+            <div class="stage-label">Finished</div>
           </div>
         </div>
-        <div class="timeline-item">
-          <div class="timeline-number">2</div>
-          <div class="timeline-content">
-            <h3>Add your team</h3>
-            <p>Assign participants with their compensation model — fixed amounts, percentages, variable shares, or equitable splits. The system validates that allocations don't exceed the budget.</p>
+
+        <div class="lifecycle-details">
+          <div class="lifecycle-detail visible" data-detail="0">
+            <h3>Collecting payments &amp; building the team</h3>
+            <p>Add team members with their compensation model, log project expenses, and record incoming client payments. Full flexibility to adjust the project structure at any time.</p>
+            <div class="detail-actions">
+              <span class="action-pill">Add participants</span>
+              <span class="action-pill">Log expenses</span>
+              <span class="action-pill">Record payments</span>
+              <span class="action-pill">Assign debts</span>
+            </div>
           </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-number">3</div>
-          <div class="timeline-content">
-            <h3>Record expenses & payments</h3>
-            <p>Log project expenses and incoming payments. If someone invoices a payment, the monotributo tax cost is auto-calculated and registered as an expense.</p>
+          <div class="lifecycle-detail" data-detail="1">
+            <h3>Budget fully covered — ready to distribute</h3>
+            <p>All expected payments have arrived. Review the team structure, verify allocations, and prepare to move into settlement. Last chance for structural changes.</p>
+            <div class="detail-actions">
+              <span class="action-pill">Review allocations</span>
+              <span class="action-pill">Verify totals</span>
+              <span class="action-pill">Final adjustments</span>
+            </div>
           </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-number">4</div>
-          <div class="timeline-content">
-            <h3>Assign debts per payment</h3>
-            <p>For each incoming payment, assign how it distributes to team members using the smart algorithm or manual controls. Shortcut buttons speed up common patterns.</p>
+          <div class="lifecycle-detail" data-detail="2">
+            <h3>Settling debts — structure locked</h3>
+            <p>Team members settle their debts through bank transfers. Once any variable debt is settled, the project structure freezes — no retroactive changes can invalidate settled amounts.</p>
+            <div class="detail-actions">
+              <span class="action-pill">Settle debts</span>
+              <span class="action-pill">Net cycles</span>
+              <span class="action-pill">Email notifications</span>
+              <span class="action-pill pill-locked">Structure locked</span>
+            </div>
           </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-number">5</div>
-          <div class="timeline-content">
-            <h3>Settle & net debts</h3>
-            <p>Settle debts partially or fully. Use the cycle-detection netting to cancel circular debts automatically — even across currencies. Email notifications keep everyone informed.</p>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-number">6</div>
-          <div class="timeline-content">
-            <h3>Close & archive</h3>
-            <p>Once all debts are settled, the project transitions to "finished." The full history remains accessible for auditing. Sync to the cloud for safekeeping.</p>
+          <div class="lifecycle-detail" data-detail="3">
+            <h3>All settled — project archived</h3>
+            <p>Every debt is resolved. The full history remains accessible for auditing. One-click cloud backup ensures nothing is ever lost.</p>
+            <div class="detail-actions">
+              <span class="action-pill">View history</span>
+              <span class="action-pill">Cloud backup</span>
+              <span class="action-pill pill-done">All debts settled</span>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== ARCHITECTURE ==================== -->
-  <section class="section arch-section" id="architecture">
+  <!-- ===== FEATURES (Compact) ===== -->
+  <section class="section section-alt" id="features">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Technical</span>
-        <h2 class="section-title">Deliberately minimal architecture</h2>
-        <p class="section-subtitle">Built with Python's standard library. No Flask, no Django, no npm — just clean, focused engineering.</p>
+        <span class="section-tag">Capabilities</span>
+        <h2 class="section-title">Built for real freelance needs</h2>
       </div>
 
-      <div class="arch-grid">
-        <div class="arch-card">
-          <div class="arch-label">Server</div>
-          <div class="arch-value">Python <code>http.server</code></div>
-          <p>Built-in HTTP handler — zero web framework overhead. Custom routing via URL path matching.</p>
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon-wrap">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <h3>Multi-Currency</h3>
+          <p>Projects in USD or ARS with live exchange rates for cross-currency debt netting and dashboard totals.</p>
         </div>
-        <div class="arch-card">
-          <div class="arch-label">Database</div>
-          <div class="arch-value">SQLite + SQLCipher</div>
-          <p>Full relational database with AES-256 encryption. Portable single-file storage with automatic migrations.</p>
+        <div class="feature-item">
+          <div class="feature-icon-wrap">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>AES-256 Encrypted</h3>
+          <p>All financial data encrypted at rest via SQLCipher. The database password doubles as the admin key.</p>
         </div>
-        <div class="arch-card">
-          <div class="arch-label">Frontend</div>
-          <div class="arch-value">Server-rendered HTML</div>
-          <p>Every page generated server-side with inline CSS. Color-coded status rows, responsive tables, and JS confirmations.</p>
+        <div class="feature-item">
+          <div class="feature-icon-wrap">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <h3>Git Cloud Sync</h3>
+          <p>One-click encrypted backup to Git. Detect changes, sync on logout, or restore from the last pushed version.</p>
         </div>
-        <div class="arch-card">
-          <div class="arch-label">Auth</div>
-          <div class="arch-value">Cookie sessions</div>
-          <p>Admin and guest roles with cookie-based authentication. Remember-me support. Granular endpoint access control.</p>
+        <div class="feature-item">
+          <div class="feature-icon-wrap">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <h3>Dual Access Roles</h3>
+          <p>Admin gets full control; Guest gets read-only access with tooltips. Share visibility without risking edits.</p>
         </div>
-        <div class="arch-card">
-          <div class="arch-label">Sync</div>
-          <div class="arch-value">Git CLI</div>
-          <p>Database-only commits/push via subprocess. Pending change detection and one-click restore from remote.</p>
+        <div class="feature-item">
+          <div class="feature-icon-wrap">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <h3>Tax Integration</h3>
+          <p>Argentina's Monotributo tax auto-calculated on invoiced payments. Tax costs registered as project expenses.</p>
         </div>
-        <div class="arch-card">
-          <div class="arch-label">Distribution</div>
-          <div class="arch-value">PyInstaller <code>.exe</code></div>
-          <p>Standalone executable for non-technical users. Auto-opens browser on launch. Zero configuration needed.</p>
+        <div class="feature-item">
+          <div class="feature-icon-wrap">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3>Standalone App</h3>
+          <p>Runs as a single <code>.exe</code> on any Windows machine. Double-click to launch — opens in your browser.</p>
         </div>
-      </div>
-
-      <div class="code-showcase">
-        <div class="code-header">
-          <span class="code-dot red"></span>
-          <span class="code-dot yellow"></span>
-          <span class="code-dot green"></span>
-          <span class="code-title">Payment Distribution Algorithm — Priority Ordering</span>
-        </div>
-        <pre class="code-block"><code><span class="code-comment"># Distribution follows strict priority:</span>
-<span class="code-comment"># 1. Expenses → reimburse team members who fronted costs</span>
-<span class="code-comment"># 2. Fixed amounts → guaranteed flat compensation</span>
-<span class="code-comment"># 3. Absolute percentages → guaranteed % of project total</span>
-<span class="code-comment"># 4. Variable percentages → proportional share of remaining pool</span>
-<span class="code-comment"># 5. Equitable shares → equal split of the final remainder</span>
-
-pool = payment_amount
-<span class="code-keyword">for</span> expense <span class="code-keyword">in</span> sorted(expenses, key=<span class="code-keyword">lambda</span> e: -e.amount):
-    allocation = <span class="code-builtin">min</span>(expense.remaining, pool)
-    create_debt(receiver → expense.payer, allocation)
-    pool -= allocation
-
-<span class="code-keyword">for</span> pp <span class="code-keyword">in</span> sorted(fixed_participants, key=<span class="code-keyword">lambda</span> p: p.projected):
-    allocation = <span class="code-builtin">min</span>(pp.remaining, pool)
-    create_debt(receiver → pp.participant, allocation)
-    pool -= allocation
-
-<span class="code-keyword">if</span> pool > <span class="code-number">0</span> <span class="code-keyword">and</span> variable_participants:
-    <span class="code-keyword">for</span> vp <span class="code-keyword">in</span> variable_participants:
-        share = pool * (vp.percentage / total_variable_pct)
-        create_debt(receiver → vp.participant, share)</code></pre>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SCREENSHOT SHOWCASE ==================== -->
-  <section class="section showcase-section" id="showcase">
+  <!-- ===== SCREENSHOTS ===== -->
+  <section class="section" id="showcase">
     <div class="container">
       <div class="section-header">
         <span class="section-tag">In Action</span>
-        <h2 class="section-title">See it in action</h2>
-        <p class="section-subtitle">Screenshots from real usage — dashboard views, project details, debt management, and more.</p>
+        <h2 class="section-title">See the interface</h2>
+        <p class="section-subtitle">Real screenshots — dashboard views, project details, debt management, and participant profiles.</p>
       </div>
 
-      <div class="screenshot-grid">
+      <div class="screenshots-grid">
         <div class="screenshot-card">
-          <a href="assets/screenshots/dashboard.png" class="screenshot-link" data-caption="Dashboard Overview">
+          <a href="assets/screenshots/dashboard.png" class="screenshot-link" data-caption="Dashboard — All projects at a glance">
             <img src="assets/screenshots/dashboard.png" alt="Dashboard Overview" loading="lazy">
+            <div class="screenshot-overlay">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              <span>View full size</span>
+            </div>
           </a>
-          <h4>Dashboard Overview</h4>
-          <p>All projects at a glance with status indicators, grouped views, and participant rankings by total earned.</p>
+          <h4>Dashboard</h4>
+          <p>All projects at a glance — status indicators, grouped views, and participant rankings.</p>
         </div>
         <div class="screenshot-card">
-          <a href="assets/screenshots/project-detail.png" class="screenshot-link" data-caption="Project Detail View">
-            <img src="assets/screenshots/project-detail.png" alt="Project Detail View" loading="lazy">
+          <a href="assets/screenshots/project-detail.png" class="screenshot-link" data-caption="Project Detail — Full breakdown">
+            <img src="assets/screenshots/project-detail.png" alt="Project Detail" loading="lazy">
+            <div class="screenshot-overlay">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              <span>View full size</span>
+            </div>
           </a>
-          <h4>Project Detail View</h4>
-          <p>Participants, expenses, payments, and debt assignments — all in one place with projected vs actual breakdowns.</p>
+          <h4>Project Detail</h4>
+          <p>Participants, expenses, payments, debts — projected vs actual breakdowns.</p>
         </div>
         <div class="screenshot-card">
-          <a href="assets/screenshots/debt-netting.png" class="screenshot-link" data-caption="Debt Cycle Netting">
-            <img src="assets/screenshots/debt-netting.png" alt="Debt Cycle Netting" loading="lazy">
+          <a href="assets/screenshots/debt-netting.png" class="screenshot-link" data-caption="Debt Cycle Netting — One-click cancellation">
+            <img src="assets/screenshots/debt-netting.png" alt="Debt Netting" loading="lazy">
+            <div class="screenshot-overlay">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              <span>View full size</span>
+            </div>
           </a>
-          <h4>Debt Cycle Netting</h4>
-          <p>Circular debt detection and one-click cancellation — even across USD and ARS with live exchange rates.</p>
+          <h4>Debt Netting</h4>
+          <p>Circular debt detection and one-click cancellation across currencies.</p>
         </div>
         <div class="screenshot-card">
-          <a href="assets/screenshots/participant-profile.png" class="screenshot-link" data-caption="Participant Profile">
+          <a href="assets/screenshots/participant-profile.png" class="screenshot-link" data-caption="Participant Profile — Personal finances">
             <img src="assets/screenshots/participant-profile.png" alt="Participant Profile" loading="lazy">
+            <div class="screenshot-overlay">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              <span>View full size</span>
+            </div>
           </a>
           <h4>Participant Profile</h4>
-          <p>Personal financial dashboard: earnings, debts owed, debts to pay, and full payment history across all projects.</p>
-        </div>
-      </div>
-
-
-    </div>
-  </section>
-
-  <!-- ==================== HIGHLIGHTS ==================== -->
-  <section class="section highlights-section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">What Makes It Unique</span>
-        <h2 class="section-title">Not just another finance tool</h2>
-      </div>
-
-      <div class="highlights-grid">
-        <div class="highlight-card">
-          <div class="highlight-number">01</div>
-          <h3>Zero-Dependency Web App</h3>
-          <p>The entire application — server, routing, templating, auth — runs on Python's standard library plus one encryption module. No Flask, no Django, no npm. Deploys as a single <code>.py</code> file or <code>.exe</code>.</p>
-        </div>
-        <div class="highlight-card">
-          <div class="highlight-number">02</div>
-          <h3>Graph-Based Debt Netting</h3>
-          <p>A DFS algorithm traverses the debt graph to find cyclic dependencies among 3+ participants. Supports same-currency and cross-currency cycles with live exchange rates. Canonical cycle deduplication prevents redundant suggestions.</p>
-        </div>
-        <div class="highlight-card">
-          <div class="highlight-number">03</div>
-          <h3>Structure Freezing</h3>
-          <p>Once any variable or equitable debt is settled, the project's participant structure is locked. No retroactive changes can invalidate settled amounts — an accounting integrity feature usually found only in enterprise software.</p>
-        </div>
-        <div class="highlight-card">
-          <div class="highlight-number">04</div>
-          <h3>Encrypted Git Backup</h3>
-          <p>Financial data is AES-256 encrypted at rest and version-controlled via Git. One-click cloud sync, pending change detection, and instant rollback from the UI. Security and backups in one elegant solution.</p>
+          <p>Personal dashboard — earnings, debts, and full payment history across projects.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== CTA ==================== -->
-  <section class="section cta-section">
+  <!-- ===== CTA ===== -->
+  <section class="section section-alt cta-section">
     <div class="container">
       <div class="cta-card">
-        <h2>Ready to explore the code?</h2>
-        <p>TOXI Finance is open source. Clone the repository, run <code>python app.py</code>, and start managing your team's finances in minutes.</p>
-        <div class="cta-actions">
-          <a href="https://github.com/mneuronico/toxi-finance/tree/master/source" class="btn btn-primary btn-lg" target="_blank" rel="noopener">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-            View Source & Install
-          </a>
-        </div>
+        <h2>Ready to try it?</h2>
+        <p>TOXI Finance is open source. Clone the repo, run <code>python app.py</code>, and manage your team's finances in minutes.</p>
+        <a href="https://github.com/mneuronico/toxi-finance/tree/master/source" class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          View Source &amp; Install
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ==================== FOOTER ==================== -->
+  <!-- ===== FOOTER ===== -->
   <footer class="footer">
     <div class="container footer-container">
       <div class="footer-left">
@@ -477,12 +541,12 @@ pool = payment_amount
         <span>TOXI Finance</span>
       </div>
       <div class="footer-right">
-        <span>Built with Python. No frameworks harmed.</span>
+        <span>Open source finance management for freelance teams.</span>
       </div>
     </div>
   </footer>
 
-  <!-- Lightbox overlay -->
+  <!-- Lightbox -->
   <div class="lightbox" id="lightbox">
     <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
     <img class="lightbox-img" id="lightboxImg" src="" alt="">
